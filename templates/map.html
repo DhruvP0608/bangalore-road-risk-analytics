@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Risk Map</h1>
+
+<div class="card">
+
+<div id="map"
+
+style="height:600px;
+border-radius:10px;">
+
+</div>
+
+</div>
+
+<div style="display:flex;
+gap:20px;
+margin-top:20px;">
+
+<div class="metric">
+
+<h2 id="highCount"></h2>
+
+<p>High Risk Zones</p>
+
+</div>
+
+<div class="metric">
+
+<h2 id="medCount"></h2>
+
+<p>Medium Risk Zones</p>
+
+</div>
+
+<div class="metric">
+
+<h2 id="lowCount"></h2>
+
+<p>Low Risk Zones</p>
+
+</div>
+
+</div>
+
+<div style="margin-top:20px;
+display:flex;
+gap:20px;">
+
+<div class="metric">
+
+<h3>Risk Legend</h3>
+
+<p><span class="risk-high">High</span></p>
+
+<p><span class="risk-medium">Medium</span></p>
+
+<p><span class="risk-low">Low</span></p>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+var map = L.map('map').setView(
+[12.9716,77.5946],
+11
+);
+
+
+L.tileLayer(
+
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+
+).addTo(map);
+
+
+
+var data = {{data|tojson|safe}};
+
+
+data.forEach(function(point){
+
+var color="green";
+
+if(point.risk_level=="High Risk")
+color="#ff5c5c";
+
+else if(point.risk_level=="Medium Risk")
+color="#ffb84d";
+
+
+
+L.circle(
+
+[point.latitude,point.longitude],
+
+{
+
+radius: Math.sqrt(point.alert_count) * 8,
+
+color:color,
+
+fillColor:color,
+
+fillOpacity:0.5
+
+}
+
+)
+
+.addTo(map)
+
+.bindPopup(
+
+"<b>Ward:</b> "+point.ward+
+
+"<br><b>Alerts:</b> "+point.alert_count+
+
+"<br><b>Risk:</b> "+point.risk_level
+
+);
+
+});
+
+var high=0;
+var med=0;
+var low=0;
+
+data.forEach(function(p){
+
+if(p.risk_level=="High Risk")
+high++;
+
+else if(p.risk_level=="Medium Risk")
+med++;
+
+else
+low++;
+
+});
+
+document.getElementById("highCount").innerText=high;
+
+document.getElementById("medCount").innerText=med;
+
+document.getElementById("lowCount").innerText=low;
+</script>
+
+{% endblock %}

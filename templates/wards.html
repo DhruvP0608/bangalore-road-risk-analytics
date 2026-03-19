@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Ward Analysis</h1>
+
+<input type="text"
+
+id="search"
+
+placeholder="Search ward..."
+
+style="
+width:300px;
+padding:10px;
+margin-bottom:20px;
+border-radius:6px;
+border:none;
+background:#121c2f;
+color:white;
+outline:none;
+">
+
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+">
+
+
+<div class="card">
+
+<h2>Wards Ranked by Alerts</h2>
+
+<table id="wardTable">
+
+<tr>
+
+<th>#</th>
+
+<th>Ward</th>
+
+<th>Risk</th>
+
+<th>Alerts</th>
+
+</tr>
+
+{% for w in data %}
+
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td>{{w.ward}}</td>
+
+<td>
+
+{% if w.risk == "High" %}
+
+<span class="risk-high">High</span>
+
+{% elif w.risk == "Medium" %}
+
+<span class="risk-medium">Medium</span>
+
+{% else %}
+
+<span class="risk-low">Low</span>
+
+{% endif %}
+
+</td>
+
+<td>{{w.alerts}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Ward Comparison</h2>
+
+<canvas id="wardChart"></canvas>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+var wardData = {{data|tojson|safe}};
+
+var labels=[];
+
+var alerts=[];
+
+var colors=[];
+
+alerts.forEach(function(val){
+
+    if(val>=150)
+        colors.push("#ef4444");
+
+    else if(val>=100)
+        colors.push("#f59e0b");
+
+    else
+        colors.push("#22c55e");
+
+});
+
+
+wardData.slice(0,10).forEach(function(w){
+
+labels.push(w.ward);
+
+alerts.push(w.alerts);
+
+
+if(w.risk=="High")
+colors.push("#ef4444");
+
+else if(w.risk=="Medium")
+colors.push("#f59e0b");
+
+else
+colors.push("#22c55e");
+
+});
+
+
+new Chart(
+
+document.getElementById("wardChart"),
+
+{
+
+type:'bar',
+
+data:{
+
+labels:labels,
+
+datasets:[{
+
+label:"Alerts",
+
+data:alerts,
+
+backgroundColor:colors,
+
+borderRadius:8,
+
+borderWidth:0
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{
+display:false
+}
+
+},
+
+scales:{
+
+x:{
+ticks:{
+color:"#9fb3c8"
+}
+},
+
+y:{
+ticks:{
+color:"#9fb3c8"
+},
+beginAtZero:true
+}
+
+}
+
+}
+
+}
+
+);
+
+
+
+document.getElementById("search")
+
+.addEventListener("keyup",
+
+function(){
+
+var value=this.value.toLowerCase();
+
+var rows=document.querySelectorAll("#wardTable tr");
+
+rows.forEach(function(r,i){
+
+if(i==0) return;
+
+var text=r.innerText.toLowerCase();
+
+r.style.display=
+
+text.includes(value)
+
+? ""
+
+:"none";
+
+});
+
+});
+
+</script>
+
+{% endblock %}

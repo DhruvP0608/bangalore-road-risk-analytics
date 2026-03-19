@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Bangalore Road Risk Analytics</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">
+
+<i class="fa-solid fa-triangle-exclamation"
+style="color:#38bdf8;margin-right:8px"></i>
+
+Road Risk
+
+</h2>
+
+
+<a href="/"
+class="{% if request.path=='/' %}active{% endif %}">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</a>
+
+
+<a href="/map"
+class="{% if request.path=='/map' %}active{% endif %}">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+Risk Map
+
+</a>
+
+
+<a href="/wards"
+class="{% if request.path=='/wards' %}active{% endif %}">
+
+<i class="fa-solid fa-table"></i>
+
+Ward Analysis
+
+</a>
+
+
+<a href="/time"
+class="{% if request.path=='/time' %}active{% endif %}">
+
+<i class="fa-solid fa-clock"></i>
+
+Time Analysis
+
+</a>
+
+
+<a href="/about"
+class="{% if request.path=='/about' %}active{% endif %}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+About
+
+</a>
+
+
+</div>
+
+
+<!-- MAIN AREA -->
+
+<div class="main">
+
+
+<div class="topbar">
+
+<h2>Bangalore Road Risk Analytics</h2>
+
+<p class="update">
+
+<i class="fa-solid fa-database"></i>
+
+Last updated: 2026
+
+</p>
+
+</div>
+
+
+<div class="content">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>

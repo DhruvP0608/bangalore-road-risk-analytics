@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard Overview</h1>
+
+<div class="grid">
+
+<div class="metric">
+
+<h2>{{total_alerts}}</h2>
+
+<p>Total Alerts Analyzed</p>
+
+</div>
+
+
+<div class="metric">
+
+<h2>{{high_risk}}</h2>
+
+<p>High Risk Zones</p>
+
+</div>
+
+
+<div class="metric">
+
+<h2>{{ward_count}}</h2>
+
+<p>Wards Analyzed</p>
+
+</div>
+
+<div class="card">
+
+<h2>System Insights</h2>
+
+<div style="
+display:flex;
+gap:15px;
+margin-top:15px;
+">
+
+<div class="card" style="flex:1;text-align:center">
+
+<h3>{{top_ward}}</h3>
+
+<p style="color:#8fa6c6">
+Most Dangerous Ward
+</p>
+
+</div>
+
+
+<div class="card" style="flex:1;text-align:center">
+
+<h3>{{clusters}}</h3>
+
+<p style="color:#8fa6c6">
+Total Hotspots
+</p>
+
+</div>
+
+
+<div class="card" style="flex:1;text-align:center">
+
+<h3>{{peak_hour}}</h3>
+
+<p style="color:#8fa6c6">
+Peak Accident Hour
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="metric">
+
+<h2>{{peak_hour}}</h2>
+
+<p>Peak Risk Hour</p>
+
+</div>
+
+</div>
+
+
+<div style="display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;">
+
+
+<div class="card">
+
+<h2>Top Dangerous Wards</h2>
+
+<table>
+
+<tr>
+
+<th>Ward</th>
+
+<th>Alerts</th>
+
+<th>Risk</th>
+
+</tr>
+
+{% for w in wards %}
+
+<tr>
+
+<td>{{w.ward}}</td>
+
+<td>{{w.alerts}}</td>
+
+<td>
+
+{% if w.risk == "High" %}
+
+<span class="risk-high">High</span>
+
+{% elif w.risk == "Medium" %}
+
+<span class="risk-medium">Medium</span>
+
+{% else %}
+
+<span class="risk-low">Low</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Accident Trend (Hourly)</h2>
+
+<canvas id="trendChart"></canvas>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+var timeData = {{time_data|tojson}};
+
+var hours=[];
+var alerts=[];
+
+timeData.forEach(function(d){
+
+hours.push(d.hour);
+
+alerts.push(d.alerts);
+
+});
+
+
+new Chart(
+
+document.getElementById("trendChart"),
+
+{
+
+type:'line',
+
+data:{
+
+labels:hours,
+
+datasets:[{
+
+label:"Alerts",
+
+data:alerts,
+
+borderColor:"#4fc3f7",
+
+backgroundColor:"rgba(79,195,247,0.2)",
+
+fill:true,
+
+tension:0.4
+
+}]
+
+},
+
+options:{
+
+plugins:{
+legend:{
+labels:{
+color:"white"
+}
+}
+},
+
+scales:{
+
+x:{
+ticks:{color:"#9fb3c8"}
+},
+
+y:{
+ticks:{color:"#9fb3c8"}
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+
+{% endblock %}

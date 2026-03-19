@@ -1,0 +1,353 @@
+body{
+margin:0;
+font-family:Inter,Segoe UI;
+background:#0b1220;
+color:#e6edf3;
+}
+
+.layout{
+display:flex;
+height:100vh;
+}
+
+.sidebar{
+width:240px;
+background:#0f1b2d;
+padding:25px;
+border-right:1px solid #1f2d44;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+font-size:20px;
+}
+
+.sidebar a{
+display:block;
+color:#9fb3c8;
+text-decoration:none;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+transition:.2s;
+}
+
+.sidebar a:hover{
+background:#1a2a44;
+color:white;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.topbar{
+background:#0f1b2d;
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #1f2d44;
+}
+
+.content{
+padding:30px;
+overflow:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-bottom:30px;
+}
+
+.metric{
+background:#121c2f;
+padding:25px;
+border-radius:12px;
+border:1px solid #1f2d44;
+transition:.2s;
+}
+
+.metric:hover{
+transform:translateY(-3px);
+border-color:#2a3d5f;
+}
+
+.metric h2{
+margin:0;
+font-size:28px;
+}
+
+.metric p{
+color:#9fb3c8;
+margin-top:8px;
+}
+
+.card{
+background:#121c2f;
+padding:25px;
+border-radius:12px;
+border:1px solid #1f2d44;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th{
+text-align:left;
+padding:14px;
+color:#9fb3c8;
+font-weight:500;
+border-bottom:1px solid #1f2d44;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #162238;
+}
+
+tr:hover{
+background:#162238;
+}
+
+.risk-high{
+
+background:#ff525220;
+
+color:#ff5c5c;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+.risk-medium{
+
+background:#ffb84d20;
+
+color:#ffb84d;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+.risk-low{
+
+background:#4cd96420;
+
+color:#4cd964;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+h1{
+margin-bottom:25px;
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.sidebar a.active{
+
+background:#1a2a44;
+
+color:white;
+
+font-weight:500;
+
+}
+
+.card{
+
+transition:.2s;
+
+}
+
+.card:hover{
+
+transform:translateY(-3px);
+
+border:1px solid #2a3d5f;
+
+}
+/* KPI CARDS */
+
+.card{
+
+background:linear-gradient(180deg,#0f1b2d,#0b1626);
+
+border:1px solid #1f2a40;
+
+border-radius:12px;
+
+padding:25px;
+
+transition:.25s;
+
+box-shadow:0 0 0 rgba(0,0,0,0);
+
+}
+
+
+.card:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+
+border-color:#2f4a7a;
+
+}
+
+
+/* BIG METRIC NUMBER */
+
+.metric{
+
+font-size:32px;
+
+font-weight:600;
+
+color:white;
+
+margin-bottom:5px;
+
+}
+
+
+.metric-label{
+
+color:#8fa6c6;
+
+font-size:14px;
+
+}
+
+
+/* Risk badges */
+
+.risk-high{
+
+background:#3a1f26;
+
+color:#ff6b6b;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+}
+
+.risk-medium{
+
+background:#3a2d1f;
+
+color:#ffb84d;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+}
+
+.risk-low{
+
+background:#1f3a2a;
+
+color:#4ade80;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+}
+/* Sidebar icons */
+
+.sidebar a i{
+
+margin-right:10px;
+
+width:18px;
+
+}
+
+
+/* Logo */
+
+.logo{
+
+color:white;
+
+margin-bottom:25px;
+
+}
+
+
+/* Topbar */
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:25px;
+
+border-bottom:1px solid #1f2a40;
+
+padding-bottom:10px;
+
+}
+
+
+.update{
+
+color:#8fa6c6;
+
+font-size:14px;
+
+}
+
+
+/* Active menu */
+
+.sidebar a.active{
+
+background:#16263d;
+
+border-left:3px solid #38bdf8;
+
+}

@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>About This System</h1>
+
+
+<div class="card">
+
+<h2>Project Overview</h2>
+
+<p>
+
+The Bangalore Road Risk Analytics system is a Data Warehousing and Data Mining (DWDM) project designed to analyze traffic accident patterns using clustering techniques and data visualization. The system processes accident alert datasets to identify high-risk zones, temporal accident trends, and geographic accident hotspots.
+
+The objective of this project is to demonstrate how data mining techniques can be applied to real-world urban safety problems to support data-driven decision making.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Data Mining Methodology</h2>
+
+<p>
+
+The project follows a standard data mining pipeline consisting of data preprocessing, feature engineering, clustering, and visualization.
+
+</p>
+
+<p>
+
+<b>Processing Pipeline:</b>
+
+</p>
+
+<p>
+
+Raw Accident Data  
+→ Data Cleaning & Preprocessing  
+→ Feature Engineering  
+→ DBSCAN Clustering  
+→ Risk Classification  
+→ Visualization Dashboard  
+
+</p>
+
+<p>
+
+Key features extracted from the dataset include geographic coordinates, timestamps, ward locations, accident density, and temporal distributions.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>DBSCAN Clustering Approach</h2>
+
+<p>
+
+Density Based Spatial Clustering of Applications with Noise (DBSCAN) is used to identify accident hotspots. DBSCAN groups closely packed accident locations while marking isolated points as noise.
+
+</p>
+
+<p>
+
+<b>Why DBSCAN instead of K-Means?</b>
+
+</p>
+
+<ul>
+
+<li>No need to predefine number of clusters</li>
+
+<li>Detects irregular shaped accident zones</li>
+
+<li>Handles noise and outliers effectively</li>
+
+<li>Works well for spatial geographic data</li>
+
+<li>More suitable for hotspot detection than centroid-based clustering</li>
+
+</ul>
+
+<p>
+
+DBSCAN proved effective in identifying accident clusters that traditional clustering techniques may fail to detect due to non-uniform geographic distributions.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Risk Scoring Model</h2>
+
+<p>
+
+Each ward is assigned a risk level based on accident frequency and clustering density. Risk levels help prioritize areas needing safety improvements.
+
+</p>
+
+<p>
+
+<b>Risk Classification Logic:</b>
+
+</p>
+
+<ul>
+
+<li><b>High Risk:</b> High accident density clusters</li>
+
+<li><b>Medium Risk:</b> Moderate accident concentration</li>
+
+<li><b>Low Risk:</b> Sparse accident occurrences</li>
+
+</ul>
+
+<p>
+
+Risk scoring considers:
+
+</p>
+
+<ul>
+
+<li>Accident frequency</li>
+
+<li>Cluster density</li>
+
+<li>Time-of-day accident concentration</li>
+
+<li>Spatial hotspot detection</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Key Findings & Insights</h2>
+
+<ul>
+
+<li>14 high-risk wards were identified</li>
+
+<li>26 accident hotspots detected using DBSCAN</li>
+
+<li>Peak accident hour identified as evening period</li>
+
+<li>East Bangalore shows higher accident clustering</li>
+
+<li>Temporal analysis shows morning and evening rush patterns</li>
+
+<li>Several wards show consistently high accident density</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Purpose of the System</h2>
+
+<p>
+
+The Bangalore Road Risk Analytics system aims to support urban planners, traffic authorities, and civic agencies in identifying accident-prone zones. By analyzing spatial and temporal accident patterns, the system enables proactive safety improvements and better resource allocation.
+
+</p>
+
+<p>
+
+This project demonstrates the practical application of data mining techniques in smart city safety analytics.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Future Enhancements</h2>
+
+<ul>
+
+<li>Integration with real-time traffic datasets</li>
+
+<li>Weather correlation analysis</li>
+
+<li>Machine learning accident prediction models</li>
+
+<li>Route safety recommendation system</li>
+
+<li>Police resource allocation optimization</li>
+
+<li>Real-time accident risk monitoring</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Technical Stack</h2>
+
+<ul>
+
+<li><b>Python</b> – Data Processing</li>
+
+<li><b>Pandas & NumPy</b> – Data Analysis</li>
+
+<li><b>Scikit-learn</b> – DBSCAN Clustering</li>
+
+<li><b>Flask</b> – Backend Framework</li>
+
+<li><b>Chart.js</b> – Data Visualization</li>
+
+<li><b>Leaflet.js</b> – Geospatial Mapping</li>
+
+<li><b>HTML/CSS</b> – Frontend Interface</li>
+
+</ul>
+
+</div>
+
+
+{% endblock %}
