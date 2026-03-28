@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Clustering Algorithm Comparison</h1>
+
+
+<!-- TOP METRIC CARDS -->
+
+<div style="display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:20px;
+margin-bottom:25px;">
+
+{% for r in results %}
+
+<div class="card">
+
+<h3>{{r.algorithm}}</h3>
+
+<p><b>Clusters:</b> {{r.clusters}}</p>
+
+<p><b>Silhouette:</b> {{r.silhouette}}</p>
+
+<p><b>Time:</b> {{r.execution_time}} sec</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<!-- COMPARISON TABLE -->
+
+<div class="card">
+
+<h2>Performance Comparison</h2>
+
+<table>
+
+<tr>
+
+<th>Algorithm</th>
+
+<th>Type</th>
+
+<th>Clusters</th>
+
+<th>Silhouette Score</th>
+
+<th>Execution Time</th>
+
+<th>Noise Handling</th>
+
+</tr>
+
+{% for r in results %}
+
+<tr>
+
+<td>{{r.algorithm}}</td>
+
+<td>
+
+{% if r.algorithm=="DBSCAN" %}
+Density Based
+{% elif r.algorithm=="KMeans" %}
+Centroid Based
+{% else %}
+Hierarchical
+{% endif %}
+
+</td>
+
+<td>{{r.clusters}}</td>
+
+<td>{{r.silhouette}}</td>
+
+<td>{{r.execution_time}}</td>
+
+<td>
+
+{% if r.algorithm=="DBSCAN" %}
+<span class="risk-low">Yes</span>
+{% else %}
+<span class="risk-medium">No</span>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<!-- CHART -->
+
+<div class="card">
+
+<h2>Algorithm Performance Visualization</h2>
+
+<canvas id="algoChart"></canvas>
+
+</div>
+
+
+
+<!-- ALGORITHM STRENGTHS -->
+
+<div class="card">
+
+<h2>Algorithm Characteristics</h2>
+
+<ul>
+
+<li><b>DBSCAN:</b> Detects dense accident hotspots and ignores noise points. Suitable for spatial clustering.</li>
+
+<li><b>KMeans:</b> Fast centroid based clustering suitable for evenly distributed datasets.</li>
+
+<li><b>Hierarchical:</b> Builds cluster hierarchy but computationally expensive for large datasets.</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- FINAL CONCLUSION -->
+
+<div class="card">
+
+<h2>Conclusion</h2>
+
+<p>
+
+Although KMeans achieved a better silhouette score, DBSCAN is more suitable for accident hotspot detection because spatial accident data contains dense clusters and noise points. DBSCAN identifies meaningful hotspot regions without forcing all points into clusters, making it the most appropriate algorithm for this application.
+
+</p>
+
+</div>
+
+
+
+<script>
+
+var data={{results|tojson|safe}};
+
+var labels=[];
+var scores=[];
+var times=[];
+var colors=[];
+
+data.forEach(function(d){
+
+labels.push(d.algorithm);
+
+scores.push(d.silhouette);
+
+times.push(d.execution_time);
+
+
+if(d.algorithm=="DBSCAN")
+colors.push("#ef4444");
+
+else if(d.algorithm=="KMeans")
+colors.push("#f59e0b");
+
+else
+colors.push("#38bdf8");
+
+});
+
+
+new Chart(
+
+document.getElementById("algoChart"),
+
+{
+
+type:'bar',
+
+data:{
+
+labels:labels,
+
+datasets:[
+
+{
+
+label:"Silhouette Score",
+
+data:scores,
+
+backgroundColor:colors
+
+},
+
+{
+
+label:"Execution Time",
+
+data:times,
+
+backgroundColor:"#64748b"
+
+}
+
+]
+
+},
+
+options:{
+
+plugins:{
+legend:{
+labels:{
+color:"white"
+}
+}
+},
+
+scales:{
+
+x:{
+ticks:{color:"#9fb3c8"},
+grid:{color:"#1f2a40"}
+},
+
+y:{
+ticks:{color:"#9fb3c8"},
+grid:{color:"#1f2a40"}
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+
+{% endblock %}

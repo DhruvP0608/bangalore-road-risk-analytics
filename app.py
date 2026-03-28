@@ -35,11 +35,11 @@ def dashboard():
     ]['hour']
 
 
-    # Insights (AFTER loading data)
+    # Insights
     filtered_wards = ward[
-    (ward['ward']!="other") &
-    (ward['ward']!="Other")
-]
+        (ward['ward']!="other") &
+        (ward['ward']!="Other")
+    ]
 
     top_ward = filtered_wards.iloc[0]['ward']
 
@@ -74,7 +74,6 @@ def dashboard():
 
 
 @app.route('/map')
-
 def map():
 
     centroids = pd.read_csv(
@@ -85,7 +84,6 @@ def map():
         "output/hotspot_summary.csv"
     )
 
-
     merged = centroids.merge(
 
         hotspot,
@@ -93,7 +91,6 @@ def map():
         on=['ward','cluster']
 
     )
-
 
     return render_template(
 
@@ -107,7 +104,9 @@ def map():
 @app.route('/wards')
 def wards():
 
-    ward = pd.read_csv("output/ward_summary.csv")
+    ward = pd.read_csv(
+        "output/ward_summary.csv"
+    )
 
     return render_template(
 
@@ -147,10 +146,31 @@ def time_analysis():
 
     )
 
+
+@app.route('/tech')
+def tech():
+
+    comparison = pd.read_csv(
+        "output/algorithm_comparison.csv"
+    )
+
+    return render_template(
+
+        "tech.html",
+
+        results=comparison.to_dict(
+            orient="records"
+        )
+
+    )
+
+
 @app.route('/about')
 def about():
 
-    return render_template("about.html")
+    return render_template(
+        "about.html"
+    )
 
 
 if __name__=="__main__":

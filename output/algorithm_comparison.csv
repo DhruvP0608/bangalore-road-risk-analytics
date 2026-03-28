@@ -1,0 +1,4 @@
+algorithm,clusters,silhouette,execution_time
+DBSCAN,4,-0.01,0.0219
+KMeans,8,0.422,0.0437
+Hierarchical,6,0.347,0.1853

@@ -1,5 +1,6 @@
 from src.preprocessing import load_data, create_risk_features
 from src.dbscan_model import run_dbscan_by_ward, analyze_clusters, assign_risk_levels
+from src.cluster_comparison import run_algorithm_comparison
 
 from src.export_results import (
     generate_cluster_centroids,
@@ -92,8 +93,8 @@ def main():
 
 
     print("\n========== ENGINE COMPLETE ==========")
-
-
+    
+    run_algorithm_comparison()
 
 if __name__ == "__main__":
 
